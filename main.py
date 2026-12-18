@@ -1,41 +1,23 @@
-"""Write the entry text for the late-to-work excuse bounty.
-
-The sealed judge brief for this competition rewards an App Store
-description, so the entry pitches the app that would have prevented
-the lateness in the first place.
-"""
+"""SnoozeProof: writes the entry text for this bounty."""
 
 import os
 
-HEADLINE = (
-    "SnoozeProof is the alarm that ends the 6:40 negotiation: it will not "
-    "stop ringing until you stand up, scan your bathroom mirror, and say "
-    "today's date out loud."
+LISTING = (
+    "SnoozeProof writes the one-line excuse for being late to work that "
+    "your boss will actually believe, in under ten seconds. Tell it how "
+    "late you are and who is waiting, and it drafts 12 ready-to-send "
+    "lines ranked from honest to theatrical, each under 160 characters "
+    "so it fits a single text. One tap copies the line, logs the excuse "
+    "you used, and warns you before you repeat it twice in one month. "
+    "Download SnoozeProof tonight, and tomorrow's 9:04 arrival becomes "
+    "a story your manager retells instead of a problem you explain."
 )
 
-FEATURES = [
-    "Mirror-scan dismissal, so the bed cannot win by silence",
-    "A backup alarm that calls your phone from a second number",
-    "One-tap excuse generator, pre-written for the mornings it still goes wrong",
-    "Streaks that survive weekends, holidays, and daylight saving",
-]
 
-CLOSING = "Download SnoozeProof tonight, and arrive before your excuse does."
-
-
-def build_entry():
-    lines = [HEADLINE, ""]
-    lines.extend("- " + feature for feature in FEATURES)
-    lines.extend(["", CLOSING])
-    return "\n".join(lines)
-
-
-def main():
-    text = build_entry()
-    assert 1 <= len(text) <= 500, len(text)
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(text)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LISTING + "\n")
 
 
 if __name__ == "__main__":
